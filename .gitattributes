@@ -1,0 +1,4 @@
+# Notebook-aware diff/merge; drivers are registered by scripts/setup_dev.sh (`nbdime config-git --enable`).
+# Outputs are allowed in notebooks.
+*.ipynb diff=jupyternotebook merge=jupyternotebook
+*.csv -diff

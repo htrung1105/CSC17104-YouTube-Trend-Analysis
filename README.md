@@ -20,7 +20,12 @@ CSC17104-YouTube-Trend-Analysis/
 │   └── .gitkeep
 ├── docs/
 │   └── .gitkeep
-├── requirements.txt
+├── scripts/            # CI helpers (requirements audit, sample data, notebook conflict tools)
+├── tests/fixtures/     # small sample CSV used when data/raw/ is missing in CI
+├── .github/workflows/ci.yml
+├── pyproject.toml      # ruff, pytest, requirements-audit config
+├── requirements.txt    # runtime deps, strictly pinned (==)
+├── requirements-dev.txt
 └── README.md
 ```
 
@@ -31,10 +36,17 @@ CSC17104-YouTube-Trend-Analysis/
    ```bash
    pip install -r requirements.txt
    ```
-4. Place original datasets in `data/raw/` and cleaned/feature-engineered outputs in `data/processed/`.
+4. Developer setup (ruff, nbdime merge driver, pre-commit hooks): `scripts/setup_dev.sh`
+5. Place original datasets in `data/raw/` and cleaned/feature-engineered outputs in `data/processed/`.
 
 ## Research Questions
 - Which features are most associated with high view counts and engagement?
 - How do category and publish timing affect trending behavior?
 - Can we predict engagement metrics using video metadata?
 - What statistical differences exist across categories/channels/regions?
+
+## Continuous Integration
+`.github/workflows/ci.yml` runs one job on PRs/pushes to `main` and `develop`:
+`pip check` (kiểm tra tính tương thích thư viện) → conflict-marker scan (`check_notebook_conflicts.py`) → `ruff check` trên `src/` và `notebooks/` → chạy kiểm thử toàn bộ notebook từ trên xuống dưới (`pytest --nbmake`, timeout 900s).
+
+Notebooks may be committed **with outputs**. Read data via `Path.cwd().parent / "data" / "raw"` (nbmake runs from `notebooks/`); add any new third-party import to `requirements.txt` with an exact pin. Notebook merge conflicts: `nbdime mergetool` (after `scripts/setup_dev.sh`).

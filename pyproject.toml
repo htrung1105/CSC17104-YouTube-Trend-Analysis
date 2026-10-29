@@ -1,0 +1,50 @@
+[project]
+name = "csc17104-youtube-trend-analysis"
+version = "0.1.0"
+description = "CSC17104 final project: YouTube video trend analysis"
+requires-python = ">=3.12"
+
+# ---------------------------------------------------------------- ruff ----
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+extend-include = ["*.ipynb"]
+extend-exclude = ["data", "docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY", "PD"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+# Notebooks: exploratory style is expected, so benign stylistic flags are
+# silenced while real errors (F821 undefined name, E9 syntax, F811, ...) still fail.
+"*.ipynb" = [
+    "E402",  # imports not at top (cells run out of order)
+    "E501",  # long lines
+    "F401",  # unused import (kept for convenience in exploration)
+    "B018",  # bare expression, e.g. `df.head()` to display a value
+    "I001",  # import sorting inside cells
+    "W291", "W293",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# -------------------------------------------------------------- pytest ----
+[tool.pytest.ini_options]
+testpaths = ["notebooks"]
+addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# ------------------------------------------------- requirements audit ----
+[tool.requirements-audit]
+scan = ["src", "notebooks"]
+requirements = ["requirements.txt"]
+# Distributions that are runtime tooling and never imported directly.
+ignore-unused = ["jupyter", "ipykernel"]
+# import name -> distribution name, where metadata lookup cannot resolve it.
+import-aliases = { sklearn = "scikit-learn", cv2 = "opencv-python", PIL = "pillow", yaml = "pyyaml" }
