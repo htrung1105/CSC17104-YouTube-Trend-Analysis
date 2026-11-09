@@ -1,0 +1,48 @@
+# Từ điển Dữ liệu (Data Dictionary) - YouTube Dataset
+**Học phần:** CSC17104 - Lập trình cho Khoa học Dữ liệu (FIT - HCMUS)  
+**Phụ trách:** Lê Công Anh Khoa (@AnhKhoaaaa) - Thành viên 1  
+**Tập dữ liệu nguồn:** `data/raw/youtube_data.csv`  
+
+---
+
+## 1. Tổng quan
+Bộ dữ liệu gồm **17,589 dòng** (mỗi dòng tương ứng với một video YouTube duy nhất được lấy mẫu ngẫu nhiên qua YouTube Data API v3) và **17 cột thuộc tính**.
+
+Dữ liệu được chia thành 3 nhóm thuộc tính chính:
+1. **Nhóm Định danh & Nội dung (Metadata & Content):** 6 cột.
+2. **Nhóm Thông số Kỹ thuật Video (Technical Specifications):** 8 cột.
+3. **Nhóm Chỉ số Tương tác & Hiệu suất (Engagement Metrics):** 3 cột.
+
+---
+
+## 2. Bảng mô tả chi tiết các thuộc tính
+
+| STT | Tên cột (Column Name) | Nhóm thuộc tính | Kiểu dữ liệu gốc | Đơn vị đo lường | Mô tả chi tiết & Ghi chú |
+| :---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | `video_id` | Định danh | `object` (str) | Mã ID | Mã định danh duy nhất gồm 11 ký tự của video trên YouTube (Khóa chính - Unique Key). |
+| 2 | `url` | Định danh | `object` (str) | URL | Đường dẫn trực tiếp đến video: `https://www.youtube.com/watch?v={video_id}`. |
+| 3 | `title` | Nội dung | `object` (str) | Văn bản | Tiêu đề hiển thị của video do tác giả đặt (hỗ trợ đa ngôn ngữ, ký tự Unicode). |
+| 4 | `description` | Nội dung | `object` (str) | Văn bản | Đoạn văn bản mô tả nội dung video do tác giả viết (có 1,112 giá trị khuyết thiếu do tác giả không điền). |
+| 5 | `hashtags` | Nội dung | `object` (str) | Danh sách từ khóa | Danh sách các hashtag hoặc tag liên quan được phân cách bởi dấu phẩy (có 1,576 giá trị khuyết thiếu). |
+| 6 | `category` | Phân loại | `object` (str) | Thể loại | Thể loại nội dung của video (16 danh mục: Music, Gaming, News & Politics, Entertainment,...). |
+| 7 | `codec` | Kỹ thuật | `object` (str) | Chuẩn nén | Chuẩn nén mã hóa hình ảnh của luồng video (`h264`, `vp8`, `flv1`, `mpeg4`). |
+| 8 | `duration` | Kỹ thuật | `int64` | Giây (seconds) | Tổng thời lượng phát của video (từ 1 giây đến hơn 7 giờ). |
+| 9 | `bitrate` | Kỹ thuật | `int64` | kbps | Tốc độ truyền tải dữ liệu tổng thể (Audio + Video stream). |
+| 10 | `bitrate(video)` | Kỹ thuật | `int64` | kbps | Tốc độ truyền tải dữ liệu riêng của luồng hình ảnh video. |
+| 11 | `height` | Kỹ thuật | `int64` | Pixels (px) | Chiều cao khung hình video (độ phân giải dọc, ví dụ: 240, 360, 480, 720, 1080). |
+| 12 | `width` | Kỹ thuật | `int64` | Pixels (px) | Chiều rộng khung hình video (độ phân giải ngang, ví dụ: 320, 640, 1280, 1920). |
+| 13 | `frame rate` | Kỹ thuật | `float64` | fps | Tốc độ khung hình trên giây của luồng video (ví dụ: 23.98, 25.0, 29.97, 30.0, 59.94). |
+| 14 | `frame rate(est.)` | Kỹ thuật | `float64` | fps | Tốc độ khung hình ước lượng từ header video stream. |
+| 15 | `views` | Tương tác | `int64` | Lượt xem | Tổng số lượt người dùng đã xem video tích lũy đến thời điểm thu thập dữ liệu. |
+| 16 | `likes` | Tương tác | `int64` | Lượt thích | Tổng số lượt bấm thích (Thumbs up) từ người xem. |
+| 17 | `comments` | Tương tác | `int64` | Lượt bình luận | Tổng số bình luận công khai xuất hiện dưới video. |
+
+---
+
+## 3. Khuyến nghị Tiền xử lý & Chuẩn hoá cho Nhóm
+- **Xử lý thiếu (Missing Values):** Cột `description` và `hashtags` bị thiếu tự nhiên (do người đăng không nhập). Khuyến nghị điền giá trị đại diện `""` (chuỗi rỗng) hoặc `"Unknown"`, không nên xóa bỏ dòng vì các thuộc tính tương tác và kỹ thuật vẫn đầy đủ.
+- **Ép kiểu dữ liệu (Type Casting):**
+  - Cột `category` và `codec` có số giá trị rời rạc ít (16 và 4), nên chuyển đổi sang kiểu `category` trong pandas để tối ưu bộ nhớ và phục vụ việc mã hóa One-Hot/Target Encoding ở bước Machine Learning.
+- **Biến đổi thang đo (Scale Transformation):**
+  - Các chỉ số tương tác `views`, `likes`, `comments` có phân phối lệch phải cực mạnh (heavy-tailed / Pareto-like), nên áp dụng biến đổi $\log_{10}(x + 1)$ khi trực quan hóa hoặc huấn luyện mô hình tuyến tính.
+
