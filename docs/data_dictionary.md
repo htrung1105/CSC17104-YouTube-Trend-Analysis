@@ -39,10 +39,19 @@ Dữ liệu được chia thành 3 nhóm thuộc tính chính:
 
 ---
 
-## 3. Khuyến nghị Tiền xử lý & Chuẩn hoá cho Nhóm
-- **Xử lý thiếu (Missing Values):** Cột `description` và `hashtags` bị thiếu tự nhiên (do người đăng không nhập). Khuyến nghị điền giá trị đại diện `""` (chuỗi rỗng) hoặc `"Unknown"`, không nên xóa bỏ dòng vì các thuộc tính tương tác và kỹ thuật vẫn đầy đủ.
-- **Ép kiểu dữ liệu (Type Casting):**
-  - Cột `category` và `codec` có số giá trị rời rạc ít (16 và 4), nên chuyển đổi sang kiểu `category` trong pandas để tối ưu bộ nhớ và phục vụ việc mã hóa One-Hot/Target Encoding ở bước Machine Learning.
-- **Biến đổi thang đo (Scale Transformation):**
-  - Các chỉ số tương tác `views`, `likes`, `comments` có phân phối lệch phải cực mạnh (heavy-tailed / Pareto-like), nên áp dụng biến đổi $\log_{10}(x + 1)$ khi trực quan hóa hoặc huấn luyện mô hình tuyến tính.
+## 3. Quy tắc làm sạch ban đầu đã thực hiện (Baseline Cleaning Policy)
+Tệp dữ liệu sạch ban đầu đã được xuất tại: `data/processed/cleaned_youtube_data.csv` (17,415 dòng, 17 cột, 0 null).
+
+Các bước làm sạch chuẩn hoá được áp dụng cho cả nhóm:
+1. **Xử lý thiếu (Missing Values):**
+   - Cột `description`: Điền chuỗi rỗng `""` cho 1,112 bản ghi bị thiếu.
+   - Cột `hashtags`: Điền chuỗi `"None"` cho 1,576 bản ghi bị thiếu.
+2. **Sửa lỗi chính tả danh mục (Typo Correction):**
+   - Thay thế `'Nonprofits & Activis'` thành danh mục chuẩn `'Nonprofits & Activism'` (227 bản ghi).
+3. **Lọc bỏ bản ghi ngoại lệ / không hợp lệ (Invalid Filtering):**
+   - Loại bỏ các dòng có `views <= 0` (171 dòng) và `bitrate <= 0` (3 dòng) để tránh lỗi chia cho 0 khi tính tỷ lệ tương tác (engagement rate) và lỗi âm vô cùng khi lấy log scale.
+4. **Chuẩn hóa kiểu dữ liệu (Type Casting):**
+   - Ép kiểu hai thuộc tính rời rạc `category` và `codec` sang kiểu `category` trong pandas.
+5. **Lưu ý quan trọng về `height` và `width`:**
+   - Trong hơn 96% bản ghi, cột `height` mang giá trị lớn hơn `width` (ví dụ: 1920x1080). Thành viên 2 và 3 khi trực quan hóa hoặc trích xuất tỉ lệ khung hình (aspect ratio) cần lưu ý điểm này.
 
