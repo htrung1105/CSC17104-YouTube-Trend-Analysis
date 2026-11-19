@@ -21,7 +21,7 @@ MARKER = re.compile(r"^(<{7}|>{7}) ", re.MULTILINE)  # '=======' alone is too co
 
 def tracked_notebooks() -> list[str]:
     out = subprocess.run(["git", "ls-files", "*.ipynb"], capture_output=True, text=True, check=True)
-    return out.stdout.split()
+    return [f for f in out.stdout.split() if Path(f).exists()]
 
 
 def main(argv: list[str]) -> int:
