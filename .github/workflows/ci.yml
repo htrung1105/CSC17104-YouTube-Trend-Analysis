@@ -6,11 +6,6 @@ on:
   push:
     branches: [main, develop]
   workflow_dispatch:
-    inputs:
-      use_sample:
-        description: "Run notebooks on the small sample CSV instead of the full dataset"
-        type: boolean
-        default: false
 
 concurrency:
   group: ci-${{ github.event.pull_request.number || github.ref }}
@@ -46,9 +41,6 @@ jobs:
 
       - name: Lint (ruff, src/ + notebooks/)
         run: ruff check --output-format=github src notebooks
-
-      - name: Provide dataset (sample CSV only if data/raw/ is missing or requested)
-        run: python scripts/ensure_sample_data.py ${{ inputs.use_sample && '--force' || '' }}
 
       - name: Execute notebooks top-to-bottom (pytest + nbmake)
         run: |
