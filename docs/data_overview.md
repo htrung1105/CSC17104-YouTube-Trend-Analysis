@@ -106,5 +106,3 @@ Quy trình làm sạch chuẩn hóa được đóng gói trong hàm `clean_basel
 | 5 | Ép kiểu `category` và `codec` sang `category` dtype và xuất `data/processed/youtube_data_cleaned.csv` | `0` | **17,415** | **17,415 dòng × 17 cột**, `0` null |
 
 > **Lưu ý khi nạp lại CSV:** Dùng `src.preprocessing.load_cleaned()` thay cho `pd.read_csv()`. Gọi `pd.read_csv()` mặc định sẽ biến `""` (`description`) và `"None"` (`hashtags`) thành `NaN` (4,180 và 1,557 dòng) và làm mất dtype `category` của `category`/`codec`.
-
-> **Lưu ý khi nạp lại CSV:** Dùng `src.preprocessing.load_cleaned()` thay cho `pd.read_csv()`. Gọi `pd.read_csv()` mặc định sẽ biến `""` (`description`) và `"None"` (`hashtags`) thành `NaN` (4,180 và 1,557 dòng) và làm mất dtype `category` của `category`/`codec`.

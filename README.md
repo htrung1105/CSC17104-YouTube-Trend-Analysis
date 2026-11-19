@@ -21,8 +21,8 @@
 | Issue | Hạng mục công việc | Phụ trách | Sản phẩm chính |
 | :---: | :--- | :--- | :--- |
 | [#43](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/43) | Khám phá dữ liệu & Xây dựng dữ liệu sạch ban đầu | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/01_collection_exploration.ipynb`, `src/preprocessing.py`, `docs/data_overview.md`, `data/processed/youtube_data_cleaned.csv` |
-| [#44](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/44) | Research Track A: Phân tích chuyên sâu Q1 & Q2 | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/02_analysis.ipynb` (Phần Track A) |
-| [#45](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/45) | Research Track B: Phân tích chuyên sâu Q3 & Q4 | [@htrung1105](https://github.com/htrung1105) | `notebooks/02_analysis.ipynb` (Phần Track B) |
+| [#44](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/44) | Research Track A: Phân tích chuyên sâu Q1 & Q2 | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/02a_analysis_q1_q2.ipynb` |
+| [#45](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/45) | Research Track B: Phân tích chuyên sâu Q3 & Q4 | [@htrung1105](https://github.com/htrung1105) | `notebooks/02b_analysis_q3_q4.ipynb` |
 | [#46](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/46) | Machine Learning Track: Pipeline, Modeling & Đánh giá Q5, Q6 | Owner: [@HoangLongNha](https://github.com/HoangLongNha)<br>Phối hợp Pipeline & Feature: [@htrung1105](https://github.com/htrung1105) | `notebooks/03_ml_question.ipynb` |
 | [#47](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/47) | Tổng hợp kết quả, Kết luận, Tài liệu & Báo cáo | Lead: [@htrung1105](https://github.com/htrung1105)<br>Phối hợp: Cả 3 thành viên | `README.md`, `LLM_USAGE.md`, `slides.pdf` |
 
@@ -96,15 +96,22 @@ CSC17104-YouTube-Trend-Analysis/
 ├── notebooks/
 │   ├── 00_smoke_test.ipynb                # Kiểm tra môi trường & đường dẫn dữ liệu
 │   ├── 01_collection_exploration.ipynb    # Phase 1–2: Thu thập, EDA sâu & Xuất dữ liệu sạch dùng chung
-│   ├── 02_analysis.ipynb                  # Phase 3–4: Đặt câu hỏi & Phân tích chuyên sâu Q1–Q4
-│   └── 03_ml_question.ipynb              # Phase 3–4: Đặt câu hỏi & Pipeline Machine Learning Q5–Q6
+│   ├── 02a_analysis_q1_q2.ipynb           # Phase 3–4: Track A — Đặt câu hỏi & Phân tích chuyên sâu Q1–Q2
+│   ├── 02b_analysis_q3_q4.ipynb           # Phase 3–4: Track B — Đặt câu hỏi & Phân tích chuyên sâu Q3–Q4
+│   └── 03_ml_question.ipynb              # Phase 3–4: Track C — Đặt câu hỏi & Pipeline Machine Learning Q5–Q6
 ├── scripts/
 │   ├── audit_requirements.py              # Kiểm tra pin phiên bản & import trong requirements.txt
 │   ├── check_notebook_conflicts.py        # Phát hiện conflict markers / nbdime-conflicts trong .ipynb
 │   └── setup_dev.sh                       # Cài đặt nhanh pre-commit & nbdime git driver
 ├── src/
 │   ├── __init__.py
+│   ├── features.py                        # Đặc trưng kỹ thuật/văn bản dùng chung & chặn rò rỉ dữ liệu ML
+│   ├── ml_pipeline.py                     # Chia tập train/test, targets, baseline Q5 & ColumnTransformer
 │   └── preprocessing.py                   # clean_baseline_data(), load_cleaned(), save_cleaned()
+├── tests/
+│   ├── test_features.py                   # Unit tests kiểm tra feature engineering & guard chống leakage
+│   └── test_ml_pipeline.py                # Unit tests kiểm tra split, ngưỡng Q6 & tương thích pipeline
+├── LLM_USAGE.md                           # Nhật ký sử dụng công cụ LLM theo quy định học phần
 ├── environment.yml                        # Cấu hình môi trường Conda chuẩn của đồ án
 ├── pyproject.toml                         # Cấu hình ruff, pytest, requirements-audit
 ├── requirements.txt                       # Runtime dependencies (strict == pins)
@@ -145,7 +152,7 @@ CSC17104-YouTube-Trend-Analysis/
 > *Đang cập nhật — thứ tự chạy chuẩn của dự án là:*
 > 1. `notebooks/00_smoke_test.ipynb` (kiểm tra môi trường và dữ liệu thô)
 > 2. `notebooks/01_collection_exploration.ipynb` (khám phá dữ liệu và xuất `data/processed/youtube_data_cleaned.csv` qua `src.preprocessing`)
-> 3. `notebooks/02_analysis.ipynb` (phân tích Q1–Q4)
+> 3. `notebooks/02a_analysis_q1_q2.ipynb` (phân tích Track A: Q1–Q2) và `notebooks/02b_analysis_q3_q4.ipynb` (phân tích Track B: Q3–Q4)
 > 4. `notebooks/03_ml_question.ipynb` (pipeline và mô hình ML cho Q5–Q6)
 
 ---
