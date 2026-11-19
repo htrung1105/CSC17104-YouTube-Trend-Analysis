@@ -40,10 +40,20 @@ CSC17104-YouTube-Trend-Analysis/
 5. Place original datasets in `data/raw/` and cleaned/feature-engineered outputs in `data/processed/`.
 
 ## Research Questions
-- Which features are most associated with high view counts and engagement?
-- How do category and publish timing affect trending behavior?
-- Can we predict engagement metrics using video metadata?
-- What statistical differences exist across categories/channels/regions?
+
+### Track A: Category Dynamics & Duration Patterns
+*Phụ trách: Lê Công Anh Khoa ([@AnhKhoaaaa](https://github.com/AnhKhoaaaa)) — `notebooks/01_analysis_q1_q2.ipynb`*
+- **Q1:** Một thể loại có số lượng video lớn nhất có thực sự đạt hiệu suất lượt xem cao nhất, hay những thể loại có ít video hơn lại sở hữu lượt xem trung bình trên mỗi video cao hơn?
+- **Q2:** Mối quan hệ giữa thời lượng video và lượt xem thay đổi như thế nào giữa các thể loại YouTube, và khoảng thời lượng nào gắn liền với mức lượt xem điển hình cao hơn trong từng thể loại?
+
+### Track B: Technical Stream Specs & Text Metadata
+*Phụ trách: Nguyễn Lê Hoàng Trung ([@htrung1105](https://github.com/htrung1105)) — `notebooks/02_analysis_q3_q4.ipynb`*
+- **Q3:** Thông số kỹ thuật (độ phân giải, bitrate, codec) có liên hệ với lượt xem khi đã kiểm soát thể loại và thời lượng không?
+- **Q4:** Đặc điểm tiêu đề, mô tả và hashtag tác động đến tỷ lệ tương tác (like_rate, comment_rate) trên mỗi lượt xem như thế nào?
+
+### Track C: Predictive Modeling & Machine Learning
+*Phụ trách: Nguyễn Lê Hoàng Trung ([@htrung1105](https://github.com/htrung1105)) & Nguyễn Hữu Hoàng Long ([@HoangLongNha](https://github.com/HoangLongNha)) — `notebooks/03_ml_modeling.ipynb`*
+- **Q5 & Q6:** Xây dựng pipeline học máy dự đoán tiềm năng tương tác và phân tích mức độ quan trọng của các đặc trưng (feature importance).
 
 ## Continuous Integration
 `.github/workflows/ci.yml` runs one job on PRs/pushes to `main` and `develop`:
