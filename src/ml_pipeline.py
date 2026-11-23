@@ -72,14 +72,39 @@ def split_train_test(
     return pd.Index(train_idx), pd.Index(test_idx)
 
 
+def _manifest_indices(
+    frame: pd.DataFrame, manifest: pd.DataFrame, test_size: float
+) -> tuple[pd.Index, pd.Index]:
+    """Resolve each frozen video ID to its index in the current frame."""
+    if not frame.index.is_unique:
+        raise ValueError("The dataset index must be unique.")
+    for source in (frame, manifest):
+        if "video_id" not in source or source["video_id"].isna().any():
+            raise ValueError("The dataset and manifest must contain non-null video_id values.")
+        if not source["video_id"].is_unique or source["video_id"].eq("").any():
+            raise ValueError("The dataset and manifest require unique, non-empty video_id values.")
+    if set(frame["video_id"]) != set(manifest["video_id"]):
+        raise ValueError("The dataset and manifest must contain exactly the same video_id values.")
+    if "split" not in manifest or set(manifest["split"]) != {"train", "test"}:
+        raise ValueError("The split manifest must assign each video to train or test.")
+
+    index_by_id = pd.Series(frame.index, index=frame["video_id"])
+    train_ids = manifest.loc[manifest["split"].eq("train"), "video_id"]
+    test_ids = manifest.loc[manifest["split"].eq("test"), "video_id"]
+    if len(test_ids) != np.ceil(len(frame) * test_size):
+        raise ValueError("The frozen Test size does not match the requested test_size.")
+    return pd.Index(index_by_id.loc[train_ids]), pd.Index(index_by_id.loc[test_ids])
+
+
 def prepare_ml_dataset(
     frame: pd.DataFrame,
     *,
     test_size: float = 0.2,
     random_state: int = 42,
     top_quantile: float = 0.75,
+    manifest: pd.DataFrame | None = None,
 ) -> MLDatasetSplit:
-    """Build shared stratified train/test sets and leak-free regression/classification targets."""
+    """Build Q5/Q6 targets on shared train/test sets, optionally frozen by video ID."""
     if "views" not in frame.columns:
         raise ValueError("Column 'views' is required to construct Q5/Q6 targets.")
     if not (frame["views"] > 0).all():
@@ -87,12 +112,15 @@ def prepare_ml_dataset(
     if not 0.0 < top_quantile < 1.0:
         raise ValueError("top_quantile must lie strictly between 0 and 1.")
 
-    train_idx, test_idx = split_train_test(
-        frame,
-        test_size=test_size,
-        random_state=random_state,
-        stratify_col="category",
-    )
+    if manifest is None:
+        train_idx, test_idx = split_train_test(
+            frame,
+            test_size=test_size,
+            random_state=random_state,
+            stratify_col="category",
+        )
+    else:
+        train_idx, test_idx = _manifest_indices(frame, manifest, test_size)
 
     X_train_raw = frame.loc[train_idx, list(PREPUBLISH_RAW_COLS)].copy()
     X_test_raw = frame.loc[test_idx, list(PREPUBLISH_RAW_COLS)].copy()
