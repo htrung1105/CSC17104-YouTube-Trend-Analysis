@@ -222,3 +222,6 @@ __marimo__/
 # AI Agents local state & context
 .agents/
 AGENTS.md
+
+# Local research draft notes
+docs/research_plan_track_a.md
