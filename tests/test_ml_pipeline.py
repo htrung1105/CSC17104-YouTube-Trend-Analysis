@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -29,6 +30,29 @@ class TestMLPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.cleaned = load_cleaned()
+
+    def test_frozen_split_preserves_original_video_ids_after_reordering(self) -> None:
+        original = prepare_ml_dataset(self.cleaned)
+        manifest_path = Path(__file__).resolve().parents[1] / "data/splits/ml_split.csv"
+        manifest = pd.read_csv(manifest_path, dtype={"video_id": str})
+        reordered = self.cleaned.iloc[::-1].reset_index(drop=True)
+        frozen = prepare_ml_dataset(reordered, manifest=manifest)
+
+        for original_indices, frozen_indices in (
+            (original.train_idx, frozen.train_idx),
+            (original.test_idx, frozen.test_idx),
+        ):
+            self.assertEqual(
+                self.cleaned.loc[original_indices, "video_id"].tolist(),
+                reordered.loc[frozen_indices, "video_id"].tolist(),
+            )
+        self.assertEqual(frozen.q75_threshold, original.q75_threshold)
+
+        with self.assertRaisesRegex(ValueError, "video_id"):
+            prepare_ml_dataset(reordered.iloc[1:], manifest=manifest)
+        dupe = pd.concat([manifest, manifest.iloc[[0]]], ignore_index=True)
+        with self.assertRaisesRegex(ValueError, "video_id"):
+            prepare_ml_dataset(reordered, manifest=dupe)
 
     def test_prepare_ml_dataset_reproducible_and_leak_free(self) -> None:
         split_a = prepare_ml_dataset(self.cleaned, test_size=0.2, random_state=42)
