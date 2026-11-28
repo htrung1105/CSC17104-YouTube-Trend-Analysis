@@ -96,6 +96,20 @@ def _manifest_indices(
     return pd.Index(index_by_id.loc[train_ids]), pd.Index(index_by_id.loc[test_ids])
 
 
+def q6_targets(
+    fit_views: np.ndarray,
+    evaluation_views: np.ndarray,
+    top_quantile: float = 0.75,
+) -> tuple[np.ndarray, np.ndarray, float]:
+    """Apply one cutoff estimated only from the views in the fit partition."""
+    cutoff = float(np.quantile(fit_views, top_quantile))
+    return (
+        (fit_views >= cutoff).astype("int8"),
+        (evaluation_views >= cutoff).astype("int8"),
+        cutoff,
+    )
+
+
 def prepare_ml_dataset(
     frame: pd.DataFrame,
     *,
@@ -131,18 +145,9 @@ def prepare_ml_dataset(
     y_train_reg = pd.Series(np.log10(train_views), index=train_idx, name="log10_views")
     y_test_reg = pd.Series(np.log10(test_views), index=test_idx, name="log10_views")
 
-    # Compute the top-quartile cutoff strictly on train views to avoid test-set leakage.
-    q75_threshold = float(np.quantile(train_views, top_quantile))
-    y_train_cls = pd.Series(
-        (train_views >= q75_threshold).astype("int8"),
-        index=train_idx,
-        name="is_top25_views",
-    )
-    y_test_cls = pd.Series(
-        (test_views >= q75_threshold).astype("int8"),
-        index=test_idx,
-        name="is_top25_views",
-    )
+    train_labels, test_labels, q75_threshold = q6_targets(train_views, test_views, top_quantile)
+    y_train_cls = pd.Series(train_labels, index=train_idx, name="is_top25_views")
+    y_test_cls = pd.Series(test_labels, index=test_idx, name="is_top25_views")
 
     return MLDatasetSplit(
         X_train_raw=X_train_raw,
@@ -183,9 +188,7 @@ class CategoryMedianRegressor(RegressorMixin, BaseEstimator):
         grouped = pd.Series(y_arr).groupby(cat_keys).median()
 
         self.global_median_: float = float(np.median(y_arr))
-        self.category_medians_: dict[str, float] = {
-            str(k): float(v) for k, v in grouped.items()
-        }
+        self.category_medians_: dict[str, float] = {str(k): float(v) for k, v in grouped.items()}
         self.feature_names_in_ = np.asarray(list(X.columns), dtype=object)
         self.n_features_in_ = X.shape[1]
         return self

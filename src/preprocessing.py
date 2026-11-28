@@ -28,7 +28,7 @@ def save_cleaned(df: pd.DataFrame, path: Path | None = None) -> Path:
     """Write the cleaned dataset to CSV, creating parent directories if needed."""
     output_path = get_cleaned_data_path() if path is None else Path(path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(output_path, index=False)
+    df.to_csv(output_path, index=False, encoding="utf-8", lineterminator="\n")
     return output_path
 
 
@@ -66,6 +66,7 @@ def _decode_text_column(series: pd.Series) -> tuple[pd.Series, int]:
     as_text = series.fillna("").astype(str)
     decoded = as_text.map(_unescape_html_fixed_point)
     changed_count = int((as_text != decoded).sum())
+    decoded = decoded.str.replace(r"\r\n?|[\u2028\u2029]", "\n", regex=True)
     return decoded, changed_count
 
 

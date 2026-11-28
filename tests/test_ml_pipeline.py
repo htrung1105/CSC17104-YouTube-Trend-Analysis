@@ -18,6 +18,7 @@ from src.ml_pipeline import (
     build_model_pipeline,
     make_cv_splitters,
     prepare_ml_dataset,
+    q6_targets,
 )
 from src.preprocessing import load_cleaned
 
@@ -76,6 +77,17 @@ class TestMLPipeline(unittest.TestCase):
         split_mut = prepare_ml_dataset(mutated, test_size=0.2, random_state=42)
         self.assertEqual(split_mut.q75_threshold, split_a.q75_threshold)
         self.assertTrue(split_mut.y_train_cls.equals(split_a.y_train_cls))
+
+    def test_q6_cutoff_uses_only_fit_views(self) -> None:
+        fit_views = np.array([1, 2, 3, 7, 7])
+        fit_labels, eval_labels, cutoff = q6_targets(fit_views, np.array([6, 7, 9]))
+        self.assertEqual(cutoff, 7)
+        np.testing.assert_array_equal(fit_labels, [0, 0, 0, 1, 1])
+        np.testing.assert_array_equal(eval_labels, [0, 1, 1])
+
+        fit_again, _, cutoff_again = q6_targets(fit_views, np.array([9999, 10000]))
+        self.assertEqual(cutoff_again, cutoff)
+        np.testing.assert_array_equal(fit_again, fit_labels)
 
     def test_category_median_regressor_learns_and_falls_back(self) -> None:
         split = prepare_ml_dataset(self.cleaned, test_size=0.2, random_state=42)

@@ -65,11 +65,11 @@ class TestFeatures(unittest.TestCase):
         self.assertEqual(out["is_hd"].tolist(), [1, 0, 1, 0, 1])
         self.assertEqual(
             out["resolution_group"].astype(str).tolist(),
-            [">=1080p", "480p", "720p", "<=360p", ">=1080p"],
+            [">900p", "361-600p", "601-900p", "<=360p", ">900p"],
         )
         self.assertEqual(
             out["duration_group"].astype(str).tolist(),
-            ["<1m", "1-3m", "3-10m", "10-30m", ">30m"],
+            ["<1m", "1-3m", "3-10m", "10-30m", ">=30m"],
         )
         expected_bpp_row0 = (800.0 * 1000.0) / (1920.0 * 1080.0)
         self.assertAlmostEqual(float(out.loc[0, "bitrate_per_pixel"]), expected_bpp_row0)

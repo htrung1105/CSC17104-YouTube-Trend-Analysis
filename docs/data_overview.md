@@ -24,15 +24,15 @@ Các thuộc tính được chia thành 3 nhóm chính:
 
 ### 1.2. Giấy phép sử dụng & Tuân thủ Điều khoản (License & ToS)
 - **Giấy phép (License):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (theo trang Kaggle). Bắt buộc ghi công tác giả `cyberevil545`, dẫn link giấy phép và nêu rõ thay đổi; tập `data/processed/` là bản đã chỉnh sửa theo các bước ở mục làm sạch bên dưới.
-- **Tuân thủ YouTube Data API v3:** Dữ liệu chỉ chứa **metadata công khai** thu thập qua các endpoint hợp lệ của **YouTube Data API v3**, không lưu trữ tệp nhị phân âm thanh/hình ảnh có bản quyền và không chứa thông tin định danh cá nhân (PII) của người dùng.
+- **Nguồn theo tác giả:** Tác giả mô tả metadata được thu bằng YouTube Data API v3. Cách lấy thông số stream chưa được công bố.
 
 ### 1.3. Phương pháp thu thập, Giới hạn & Thiên lệch (Collection Method, Limitations & Biases)
 - **Phương pháp thu thập:** Tác giả lấy mẫu **ngẫu nhiên (Random API Sampling)** các video công khai trên YouTube thông qua YouTube Data API v3, bao phủ dải rộng từ video ít người xem (`views` = 0 hoặc vài chục) đến video phổ biến hàng trăm triệu lượt xem (`max views = 410,384,910`).
 - **Giới hạn & Thiên lệch (Limitations & Biases):**
   1. **Dữ liệu mặt cắt ngang (Cross-sectional snapshot):** Mỗi video chỉ được chụp một lần tại thời điểm thu thập và **không có trường ngày đăng (`published_at`)** hay chuỗi thời gian theo ngày. Do đó, *tuổi của video (video age)* là biến nhiễu tiềm ẩn (confounder) ảnh hưởng đến tổng lượt xem tích lũy.
-  2. **Chỉ số tương tác bị ẩn hoặc tắt (`likes == 0`, `comments == 0`):** Chủ kênh có thể tắt bình luận hoặc ẩn số lượt thích; API trả về `0` khiến không thể phân biệt trực tiếp giữa "không có tương tác" và "tính năng tương tác bị vô hiệu hóa".
-  3. **Đảo ngược chiều khung hình (`height` và `width`):** Trong **16,916 / 17,589 dòng (96.17%)**, cột `height` mang giá trị lớn hơn `width` (ví dụ `1920` ở `height` và `1080` ở `width`). Ngược lại, **653 dòng (3.71%)** có `height < width` (ví dụ `272x480`, `720x1280`) thực chất là video ngang được ghi đúng thứ tự chiều, không phải video dọc dạng Shorts. Cần chuẩn hóa theo cặp `(dim_long, dim_short)` = `(max, min)` khi tính toán độ phân giải thực tế.
-  4. **Dấu vết thời kỳ dữ liệu (Temporal Footprint & Historical Context):** Các năm xuất hiện trong tiêu đề video tập trung chủ yếu ở giai đoạn **2008–2013** (năm 2012: 467 lần, 2011: 448 lần, 2013: 351 lần) và giảm mạnh từ 2014 (năm 2014: 6 lần). Tỷ lệ video chuẩn SD (≤480p) chiếm tới **73.4%**, chuẩn nén gần như tuyệt đối là `h264` (99.67%), không có chuẩn nén mới (`vp9`, `av1`), và chỉ có **20 video (0.11%)** có `frame rate >= 50 fps`. Do đó, tập dữ liệu phản ánh hệ sinh thái YouTube giai đoạn ~2005–2013, không đại diện cho xu hướng video hiện đại (Shorts, 4K, 60fps).
+  2. **Chỉ số tương tác bị ẩn hoặc tắt (`likes == 0`, `comments == 0`):** Chủ kênh có thể tắt bình luận hoặc ẩn số lượt thích. Từ CSV, giá trị `0` khiến không thể phân biệt trực tiếp giữa "không có tương tác" và "tính năng tương tác bị vô hiệu hóa".
+  3. **Thứ tự chiều khung hình (`height` và `width`):** Trong **16,916 / 17,589 dòng (96.17%)**, cột `height` mang giá trị lớn hơn `width` (ví dụ `1920` ở `height` và `1080` ở `width`). Có **653 dòng (3,71%)** ghi chiều ngược lại. Chỉ từ hai cột này chưa xác định được hướng khung hình. Cần chuẩn hóa theo cặp `(dim_long, dim_short)` = `(max, min)` khi tính toán độ phân giải thực tế.
+  4. **Dấu vết thời kỳ dữ liệu (Temporal Footprint & Historical Context):** Các năm xuất hiện trong tiêu đề video tập trung chủ yếu ở giai đoạn **2008–2013** (năm 2012: 467 lần, 2011: 448 lần, 2013: 351 lần) và giảm mạnh từ 2014 (năm 2014: 6 lần). Tỷ lệ video chuẩn SD (≤480p) chiếm tới **73.4%**, chuẩn nén gần như tuyệt đối là `h264` (99.67%), không có chuẩn nén mới (`vp9`, `av1`), và chỉ có **20 video (0.11%)** có `frame rate >= 50 fps`. Các dấu hiệu trên gợi ý mẫu có nhiều video cũ. CSV thiếu ngày đăng để xác nhận giai đoạn.
   5. **Tính đa ngôn ngữ của nội dung:** Có **19.34%** tiêu đề chứa ký tự non-ASCII (tiếng Ả Rập, tiếng Nga, tiếng Nhật, tiếng Trung, tiếng Việt...), cho thấy dữ liệu bao phủ toàn cầu chứ không chỉ video tiếng Anh.
   6. **Nhiễu kỹ thuật ở luồng video (`frame rate(est.) == 0`, `bitrate(video) <= 0`):** Một tỷ lệ lớn bản ghi có `frame rate(est.) == 0` (**11,404** dòng) hoặc `bitrate(video) <= 0` (**122** dòng) do thiếu thông tin ước lượng từ stream header.
 
@@ -99,7 +99,7 @@ Quy trình làm sạch chuẩn hóa được đóng gói trong hàm `clean_basel
 | Bước | Thao tác chuẩn hóa | Thay đổi số dòng | Số dòng còn lại | Ghi chú |
 | :---: | :--- | :---: | :---: | :--- |
 | 0 | Đọc dữ liệu thô `data/raw/youtube_data.csv` | — | **17,589** | 17 cột, 0 bản ghi trùng |
-| 1 | Giải mã HTML entities (`html.unescape`) cho `title`, `description`, `hashtags`; chuẩn hóa `title` trắng → `""`, `NaN` và khoảng trắng ở `description` → `""`, `hashtags` → `"None"` | `0` | **17,589** | Loại bỏ hoàn toàn `NaN` và ký tự escape HTML |
+| 1 | Giải mã HTML entities (`html.unescape`) và chuẩn hóa xuống dòng về LF cho `title`, `description`, `hashtags`; chuẩn hóa `title` trắng → `""`, `NaN` và khoảng trắng ở `description` → `""`, `hashtags` → `"None"` | `0` | **17,589** | Loại bỏ hoàn toàn `NaN` và ký tự escape HTML |
 | 2 | Sửa lỗi chính tả danh mục `'Nonprofits & Activis'` → `'Nonprofits & Activism'` | `0` (`227` dòng được sửa) | **17,589** | Duy trì đủ `16` danh mục chuẩn |
 | 3 | Lọc bỏ bản ghi không hợp lệ có `views <= 0` | **-171** | **17,418** | Tránh lỗi chia cho 0 khi tính tỷ lệ tương tác và lỗi `log(0)` |
 | 4 | Lọc bỏ bản ghi có `bitrate <= 0` | **-3** | **17,415** | Loại các video lỗi thông số stream tổng |

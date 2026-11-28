@@ -39,10 +39,19 @@ jobs:
             || { echo "::error::Unresolved conflict markers (listed above). Use 'nbdime mergetool' for notebooks."; exit 1; }
           python scripts/check_notebook_conflicts.py
 
-      - name: Lint (ruff, src/ + notebooks/)
-        run: ruff check --output-format=github src notebooks
-
-      - name: Execute notebooks top-to-bottom (pytest + nbmake)
+      - name: Lint and audit requirements
         run: |
-          [ -n "$(git ls-files 'notebooks/*.ipynb')" ] || { echo "::notice::No notebooks."; exit 0; }
-          pytest --nbmake -n auto --nbmake-timeout=900 notebooks
+          ruff check --output-format=github src notebooks tests
+          python scripts/audit_requirements.py
+
+      - name: Prepare datasets
+        run: |
+          python scripts/download_data.py
+          pytest --nbmake --nbmake-timeout=900 notebooks/01_collection_exploration.ipynb
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute remaining notebooks
+        run: |
+          pytest --nbmake -n auto --nbmake-timeout=900 notebooks/00_smoke_test.ipynb notebooks/02a_analysis_q1_q2.ipynb notebooks/02b_analysis_q3_q4.ipynb notebooks/03_ml_question.ipynb

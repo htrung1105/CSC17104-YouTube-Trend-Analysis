@@ -26,7 +26,9 @@ from importlib import metadata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REQ_LINE = re.compile(r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)(?P<extras>\[[^\]]*\])?\s*(?P<spec>.*)$")
+REQ_LINE = re.compile(
+    r"^(?P<name>[A-Za-z0-9][A-Za-z0-9._-]*)(?P<extras>\[[^\]]*\])?\s*(?P<spec>.*)$"
+)
 
 
 def norm(name: str) -> str:
@@ -41,7 +43,7 @@ def load_config() -> dict:
 def parse_requirements(path: Path) -> tuple[dict[str, str], list[str]]:
     pins: dict[str, str] = {}
     errors: list[str] = []
-    for lineno, raw in enumerate(path.read_text().splitlines(), 1):
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.split("#", 1)[0].strip()
         if not line or line.startswith("-"):
             continue
@@ -72,9 +74,11 @@ def code_from_notebook(path: Path) -> str:
         if src.lstrip().startswith("%%"):  # cell magic: not Python
             continue
         # drop line magics / shell escapes so ast can parse the rest
-        chunks.append("\n".join(
-            "pass" if ln.lstrip().startswith(("%", "!")) else ln for ln in src.splitlines()
-        ))
+        chunks.append(
+            "\n".join(
+                "pass" if ln.lstrip().startswith(("%", "!")) else ln for ln in src.splitlines()
+            )
+        )
     return "\n\n".join(chunks)
 
 
@@ -83,7 +87,11 @@ def imported_top_levels(paths: list[Path]) -> tuple[set[str], list[str]]:
     warnings: list[str] = []
     for path in paths:
         try:
-            code = code_from_notebook(path) if path.suffix == ".ipynb" else path.read_text()
+            code = (
+                code_from_notebook(path)
+                if path.suffix == ".ipynb"
+                else path.read_text(encoding="utf-8")
+            )
             tree = ast.parse(code)
         except (SyntaxError, ValueError, json.JSONDecodeError) as exc:
             warnings.append(f"skipped {path.relative_to(ROOT)}: {exc}")
@@ -114,8 +122,11 @@ def main() -> int:
         base = ROOT / folder
         if not base.exists():
             continue
-        files += [f for f in base.rglob("*") if f.suffix in {".py", ".ipynb"}
-                  and ".ipynb_checkpoints" not in f.parts]
+        files += [
+            f
+            for f in base.rglob("*")
+            if f.suffix in {".py", ".ipynb"} and ".ipynb_checkpoints" not in f.parts
+        ]
         local_modules.add(base.name)
         local_modules.update(f.stem for f in base.glob("*.py"))
         local_modules.update(d.name for d in base.iterdir() if d.is_dir())
@@ -123,7 +134,9 @@ def main() -> int:
     imports, warnings = imported_top_levels(files)
     imports -= set(sys.stdlib_module_names) | local_modules | {"__future__"}
 
-    import_to_dists = {k: {norm(x) for x in v} for k, v in metadata.packages_distributions().items()}
+    import_to_dists = {
+        k: {norm(x) for x in v} for k, v in metadata.packages_distributions().items()
+    }
     needed: dict[str, set[str]] = {}  # distribution -> import names that require it
     for name in sorted(imports):
         dists = {aliases[name]} if name in aliases else import_to_dists.get(name, set())
@@ -151,15 +164,19 @@ def main() -> int:
         try:
             installed = metadata.version(dist)
         except metadata.PackageNotFoundError:
-            problems.append(f"NOT INSTALLED: '{dist}=={pinned}' (run pip install -r requirements.txt)")
+            problems.append(
+                f"NOT INSTALLED: '{dist}=={pinned}' (run pip install -r requirements.txt)"
+            )
             continue
         if installed != pinned:
             problems.append(f"VERSION DRIFT: '{dist}' pinned {pinned} but {installed} is installed")
 
     for w in warnings:
         print(f"::warning::{w}")
-    print(f"Audited {len(pins)} pinned requirements, {len(files)} source files, "
-          f"{len(imports)} third-party imports.")
+    print(
+        f"Audited {len(pins)} pinned requirements, {len(files)} source files, "
+        f"{len(imports)} third-party imports."
+    )
     for p in problems:
         print(f"::error::{p}")
     return 1 if problems else 0

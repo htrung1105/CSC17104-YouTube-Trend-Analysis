@@ -11,9 +11,7 @@ from sklearn.base import BaseEstimator, TransformerMixin
 LEAKAGE_COLS: tuple[str, ...] = ("views", "likes", "comments")
 IDENTIFIER_COLS: tuple[str, ...] = ("video_id", "url")
 EXCLUDED_TECHNICAL_COLS: tuple[str, ...] = ("frame rate(est.)", "bitrate(video)", "codec")
-EXCLUDED_ML_COLS: tuple[str, ...] = (
-    LEAKAGE_COLS + IDENTIFIER_COLS + EXCLUDED_TECHNICAL_COLS
-)
+EXCLUDED_ML_COLS: tuple[str, ...] = LEAKAGE_COLS + IDENTIFIER_COLS + EXCLUDED_TECHNICAL_COLS
 
 PREPUBLISH_RAW_COLS: tuple[str, ...] = (
     "category",
@@ -28,13 +26,13 @@ PREPUBLISH_RAW_COLS: tuple[str, ...] = (
 )
 
 DURATION_BIN_EDGES: tuple[float, ...] = (0.0, 60.0, 180.0, 600.0, 1800.0, float("inf"))
-DURATION_BIN_LABELS: tuple[str, ...] = ("<1m", "1-3m", "3-10m", "10-30m", ">30m")
+DURATION_BIN_LABELS: tuple[str, ...] = ("<1m", "1-3m", "3-10m", "10-30m", ">=30m")
 
 VIEWS_BIN_EDGES: tuple[float, ...] = (0.0, 100.0, 1000.0, 100000.0, float("inf"))
 VIEWS_BIN_LABELS: tuple[str, ...] = ("<100", "100-1k", "1k-100k", ">=100k")
 
 RESOLUTION_BIN_EDGES: tuple[float, ...] = (0.0, 360.0, 600.0, 900.0, float("inf"))
-RESOLUTION_BIN_LABELS: tuple[str, ...] = ("<=360p", "480p", "720p", ">=1080p")
+RESOLUTION_BIN_LABELS: tuple[str, ...] = ("<=360p", "361-600p", "601-900p", ">900p")
 
 SKEWED_NUMERIC_FEATURES: tuple[str, ...] = (
     "duration",
