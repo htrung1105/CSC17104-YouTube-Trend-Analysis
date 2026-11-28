@@ -17,3 +17,6 @@ Tài liệu này ghi nhận toàn bộ các lần sử dụng công cụ AI/LLM 
 | *(Bổ sung tiếp)* | Nguyễn Lê Hoàng Trung (`@htrung1105`) | *(Điền công cụ)* | *(Tóm tắt prompt / mục đích sử dụng)* | *(Cách kiểm tra & chỉnh sửa)* |
 | *(Bổ sung tiếp)* | Lê Công Anh Khoa (`@AnhKhoaaaa`) | *(Điền công cụ)* | *(Tóm tắt prompt / mục đích sử dụng)* | *(Cách kiểm tra & chỉnh sửa)* |
 | *(Bổ sung tiếp)* | Nguyễn Hữu Hoàng Long (`@HoangLongNha`) | *(Điền công cụ)* | *(Tóm tắt prompt / mục đích sử dụng)* | *(Cách kiểm tra & chỉnh sửa)* |
+
+| 2026-11-27 | Audit cho nhóm | Codex | Đối chiếu đề bài, kiểm tra notebook và đề xuất thứ tự sửa | Báo cáo có số cell, số liệu đối chiếu trong bộ nhớ, log CI và kết quả unit test. Nhóm rà lại trước khi nộp. |
+| 2026-11-28 | Triển khai cho nhóm | Codex | Triển khai kế hoạch finalization, sửa luồng dữ liệu, validation và tài liệu | Rà checksum raw, chạy notebook theo thứ tự và kiểm thử ngưỡng Q6. Nhóm bổ sung các lần sử dụng cá nhân và xác nhận các mục sẽ nộp. |
