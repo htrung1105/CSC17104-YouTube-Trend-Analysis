@@ -20,7 +20,7 @@
 
 | Issue | Hạng mục công việc | Phụ trách | Sản phẩm chính |
 | :---: | :--- | :--- | :--- |
-| [#43](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/43) | Khám phá dữ liệu & Xây dựng dữ liệu sạch ban đầu | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/01_collection_exploration.ipynb`, `src/preprocessing.py`, `docs/data_overview.md`, `data/processed/youtube_data_cleaned.csv` |
+| [#43](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/43) | Khám phá dữ liệu & Xây dựng dữ liệu sạch ban đầu | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/01_collection_exploration.ipynb`, `src/preprocessing.py`, `data/processed/youtube_data_cleaned.csv` |
 | [#44](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/44) | Research Track A: Phân tích chuyên sâu Q1 & Q2 | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/02a_analysis_q1_q2.ipynb` |
 | [#45](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/45) | Research Track B: Phân tích chuyên sâu Q3 & Q4 | [@htrung1105](https://github.com/htrung1105) | `notebooks/02b_analysis_q3_q4.ipynb` |
 | [#46](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/46) | Machine Learning Track: Pipeline, Modeling & Đánh giá Q5, Q6 | Owner: [@HoangLongNha](https://github.com/HoangLongNha)<br>Phối hợp Pipeline & Feature: [@htrung1105](https://github.com/htrung1105) | `notebooks/03_ml_q5_q6.ipynb` |
@@ -49,11 +49,11 @@
   - Dữ liệu thô (`data/raw/youtube_data.csv`): **17,589 dòng × 17 cột** (~6.3 MB), mỗi dòng tương ứng một video YouTube duy nhất (`video_id`).
   - Dữ liệu sạch dùng chung (`data/processed/youtube_data_cleaned.csv`): **17,415 dòng × 17 cột** (`0` null), được tạo bởi `clean_baseline_data()` trong [`src/preprocessing.py`](src/preprocessing.py) (`17,589` → `17,418` sau khi lọc `views <= 0` → `17,415` sau khi lọc `bitrate <= 0`).
 - **Thời điểm công bố:** Kaggle không ghi ngày cụ thể; ảnh bìa dataset có timestamp `2025-08-13`, trang hiển thị *"Updated a year ago"* (truy cập 11/2026).
-- **Giấy phép (License):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (theo trang Kaggle). Dataset gốc thuộc tác giả `cyberevil545`; `data/processed/youtube_data_cleaned.csv` là bản đã chỉnh sửa bởi nhóm (các bước ở [`docs/data_overview.md`](docs/data_overview.md)). Dữ liệu chỉ chứa **metadata công khai** từ **YouTube Data API v3**, không chứa nội dung audio/video.
+- **Giấy phép (License):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (theo trang Kaggle). Dataset gốc thuộc tác giả `cyberevil545`; `data/processed/youtube_data_cleaned.csv` là bản đã chỉnh sửa bởi nhóm (các bước ở [`notebooks/01_collection_exploration.ipynb`](notebooks/01_collection_exploration.ipynb)). Dữ liệu chỉ chứa **metadata công khai** từ **YouTube Data API v3**, không chứa nội dung audio/video.
 - **Phương pháp thu thập & Giới hạn / Thiên lệch:**
   - Tác giả Kaggle mô tả đây là mẫu ngẫu nhiên từ YouTube Data API v3. Tác giả chưa công bố khung lấy mẫu, thời gian thu thập hoặc cách thu thông số stream. Mẫu bao gồm cả video ít lượt xem, với trung vị thô 152.
   - **Giới hạn chính:** (1) Dữ liệu dạng *mặt cắt ngang (cross-sectional snapshot)* không có ngày đăng tải (`published_at`), dẫn đến yếu tố nhiễu *tuổi video*; (2) Chủ kênh có thể tắt bình luận hoặc ẩn lượt thích khiến `likes == 0` (`7,918` dòng thô) và `comments == 0` (`12,899` dòng thô); (3) Cột `height > width` ở `96.17%` bản ghi (`16,916 / 17,589` dòng thô) và `frame rate(est.) == 0` ở `11,404` dòng thô.
-  - Xem từ điển dữ liệu đầy đủ và báo cáo chất lượng tại [`docs/data_overview.md`](docs/data_overview.md).
+  - Xem từ điển dữ liệu đầy đủ và báo cáo chất lượng tại [`notebooks/01_collection_exploration.ipynb`](notebooks/01_collection_exploration.ipynb).
 - **Khai báo công trình công khai hiện có (Declaration of Existing Public Work):**
   - Tab [Code](https://www.kaggle.com/datasets/cyberevil545/youtube-videos-data-for-ml-and-trend-analysis/code) của dataset có 12 notebook công khai (truy cập 11/2026):
 
@@ -104,8 +104,7 @@ CSC17104-YouTube-Trend-Analysis/
 │   └── splits/
 │       └── ml_split.csv                   # Manifest train/test theo video_id
 ├── docs/
-│   ├── CSC17104_2026_Final_Project.md     # Đề bài & tiêu chuẩn đánh giá đồ án
-│   └── data_overview.md                   # Tóm tắt nguồn dữ liệu & quy tắc làm sạch
+│   └── CSC17104_2026_Final_Project.md     # Đề bài & tiêu chuẩn đánh giá đồ án
 ├── notebooks/
 │   ├── 01_collection_exploration.ipynb    # Phase 1–2: Tải dữ liệu, Thu thập, EDA sâu & Xuất CSV sạch
 │   ├── 02a_analysis_q1_q2.ipynb           # Phase 3–4: Track A — Đặt câu hỏi & Phân tích Q1–Q2
