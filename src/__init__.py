@@ -33,6 +33,7 @@ from src.ml_pipeline import (
     build_preprocessor,
     make_cv_splitters,
     prepare_ml_dataset,
+    q6_targets,
     split_train_test,
 )
 from src.preprocessing import (
@@ -77,6 +78,7 @@ __all__ = [
     "load_cleaned",
     "make_cv_splitters",
     "prepare_ml_dataset",
+    "q6_targets",
     "save_cleaned",
     "split_train_test",
     "validate_prepublish_frame",

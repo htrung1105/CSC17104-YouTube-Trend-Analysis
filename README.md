@@ -8,9 +8,9 @@
 
 | STT | Họ và tên | MSSV | GitHub | Vai trò chính |
 | :---: | :--- | :---: | :--- | :--- |
-| 1 | Lê Công Anh Khoa | *Nhóm bổ sung* | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | Thu thập, EDA & Làm sạch dữ liệu (`#43`); Track A — Q1 & Q2 (`#44`) |
-| 2 | Nguyễn Lê Hoàng Trung | *Nhóm bổ sung* | [@htrung1105](https://github.com/htrung1105) | Track B — Q3 & Q4 (`#45`); ML Phần 1 — Pipeline & Features (`#46`); Tổng hợp & Điều phối (`#47`) |
-| 3 | Nguyễn Hữu Hoàng Long | *Nhóm bổ sung* | [@HoangLongNha](https://github.com/HoangLongNha) | ML Phần 2 — Huấn luyện, Tuning, Đánh giá & Diễn giải (`#46`); Phối hợp tổng kết (`#47`) |
+| 1 | Lê Công Anh Khoa | 24120072 | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | Thu thập, EDA & Làm sạch dữ liệu (`#43`); Track A — Q1 & Q2 (`#44`) |
+| 2 | Nguyễn Lê Hoàng Trung | 23122004 | [@htrung1105](https://github.com/htrung1105) | Track B — Q3 & Q4 (`#45`); ML Phần 1 — Pipeline & Features (`#46`); Tổng hợp & Điều phối (`#47`) |
+| 3 | Nguyễn Hữu Hoàng Long | 24120372 | [@HoangLongNha](https://github.com/HoangLongNha) | ML Phần 2 — Huấn luyện, Tuning, Đánh giá & Diễn giải (`#46`); Phối hợp tổng kết (`#47`) |
 
 ---
 
@@ -23,7 +23,7 @@
 | [#43](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/43) | Khám phá dữ liệu & Xây dựng dữ liệu sạch ban đầu | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/01_collection_exploration.ipynb`, `src/preprocessing.py`, `docs/data_overview.md`, `data/processed/youtube_data_cleaned.csv` |
 | [#44](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/44) | Research Track A: Phân tích chuyên sâu Q1 & Q2 | [@AnhKhoaaaa](https://github.com/AnhKhoaaaa) | `notebooks/02a_analysis_q1_q2.ipynb` |
 | [#45](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/45) | Research Track B: Phân tích chuyên sâu Q3 & Q4 | [@htrung1105](https://github.com/htrung1105) | `notebooks/02b_analysis_q3_q4.ipynb` |
-| [#46](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/46) | Machine Learning Track: Pipeline, Modeling & Đánh giá Q5, Q6 | Owner: [@HoangLongNha](https://github.com/HoangLongNha)<br>Phối hợp Pipeline & Feature: [@htrung1105](https://github.com/htrung1105) | `notebooks/03_ml_question.ipynb` |
+| [#46](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/46) | Machine Learning Track: Pipeline, Modeling & Đánh giá Q5, Q6 | Owner: [@HoangLongNha](https://github.com/HoangLongNha)<br>Phối hợp Pipeline & Feature: [@htrung1105](https://github.com/htrung1105) | `notebooks/03_ml_q5_q6.ipynb` |
 | [#47](https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis/issues/47) | Tổng hợp kết quả, Kết luận, Tài liệu & Báo cáo | Lead: [@htrung1105](https://github.com/htrung1105)<br>Phối hợp: Cả 3 thành viên | `README.md`, `LLM_USAGE.md`, `slides.pdf` |
 
 ### 2.2. Danh sách 6 câu hỏi nghiên cứu (Q1–Q6)
@@ -82,7 +82,7 @@
 2. **Q2.** Thời lượng và lượt xem có tương quan hạng dương trên toàn mẫu (Spearman 0,252). Trung vị theo dải thay đổi giữa các thể loại, và nhóm video dài có ít quan sát.
 3. **Q3.** Trung vị của HD là 175 lượt xem và SD là 151, với Cliff’s delta 0,037. Các so sánh theo thể loại và thời lượng được thực hiện riêng.
 4. **Q4 — Phát hiện bất ngờ.** Nhóm 0 hashtag đứng đầu về trung vị tỷ lệ like trong tập like dương (1,209%). Khi giữ các video có 0 like, trung vị nhóm này về 0%, còn nhóm trên 15 hashtag đứng đầu (0,500%).
-5. **Q5–Q6.** [Kết quả ML](notebooks/03_ml_question.ipynb) cho thấy mô hình dùng siêu dữ liệu giảm RMSE log10 từ 1,041 xuống 0,891 và tăng AP từ 0,262 lên 0,534. Q5 dự đoán thấp cả 63 video từ 100.000 views, còn Q6 bỏ sót 689/913 video đạt ngưỡng.
+5. **Q5–Q6.** [Kết quả ML](notebooks/03_ml_q5_q6.ipynb) cho thấy mô hình dùng siêu dữ liệu giảm RMSE log10 từ 1,041 xuống 0,891 và tăng AP từ 0,262 lên 0,534. Q5 dự đoán thấp cả 63 video từ 100.000 views, còn Q6 bỏ sót 689/913 video đạt ngưỡng.
 
 **Giới hạn.** Dữ liệu cắt ngang, thiếu ngày đăng, mã kênh và mốc đo tương tác. Số 0 có nhiều cách diễn giải và metadata có thể được sửa sau khi video đã đăng. Các kết quả mô tả mối liên hệ trong mẫu và hiệu năng holdout theo video.
 
@@ -96,44 +96,34 @@
 
 ```text
 CSC17104-YouTube-Trend-Analysis/
-├── .github/workflows/
-│   └── ci.yml                             # Pipeline CI (pip check, conflict scan, ruff, nbmake)
 ├── data/
 │   ├── raw/
-│   │   ├── README.md
-│   │   └── youtube_data.csv               # Tải và kiểm checksum theo §6
+│   │   └── youtube_data.csv               # Tải tự động vào data/raw/ khi chạy notebook 01 hoặc src.download_data
 │   ├── processed/
 │   │   └── youtube_data_cleaned.csv       # Sinh bởi notebook 01
 │   └── splits/
 │       └── ml_split.csv                   # Manifest train/test theo video_id
 ├── docs/
 │   ├── CSC17104_2026_Final_Project.md     # Đề bài & tiêu chuẩn đánh giá đồ án
-│   ├── defense_qa.md                     # Lịch bảo vệ và câu hỏi ôn
-│   └── data_overview.md                   # Nguồn dữ liệu, từ điển 17 cột & quy tắc làm sạch
+│   └── data_overview.md                   # Tóm tắt nguồn dữ liệu & quy tắc làm sạch
 ├── notebooks/
-│   ├── 00_smoke_test.ipynb                # Kiểm tra môi trường & đường dẫn dữ liệu
-│   ├── 01_collection_exploration.ipynb    # Phase 1–2: Thu thập, EDA sâu & Xuất dữ liệu sạch dùng chung
-│   ├── 02a_analysis_q1_q2.ipynb           # Phase 3–4: Track A — Đặt câu hỏi & Phân tích chuyên sâu Q1–Q2
-│   ├── 02b_analysis_q3_q4.ipynb           # Phase 3–4: Track B — Đặt câu hỏi & Phân tích chuyên sâu Q3–Q4
-│   └── 03_ml_question.ipynb              # Phase 3–4: Track C — Đặt câu hỏi & Pipeline Machine Learning Q5–Q6
-├── scripts/
-│   ├── download_data.py                   # Tải và kiểm SHA-256 của CSV nguồn
-│   ├── audit_requirements.py              # Kiểm tra pin phiên bản & import trong requirements.txt
-│   ├── check_notebook_conflicts.py        # Phát hiện conflict markers / nbdime-conflicts trong .ipynb
-│   └── setup_dev.sh                       # Cài đặt nhanh pre-commit & nbdime git driver
+│   ├── 01_collection_exploration.ipynb    # Phase 1–2: Tải dữ liệu, Thu thập, EDA sâu & Xuất CSV sạch
+│   ├── 02a_analysis_q1_q2.ipynb           # Phase 3–4: Track A — Đặt câu hỏi & Phân tích Q1–Q2
+│   ├── 02b_analysis_q3_q4.ipynb           # Phase 3–4: Track B — Đặt câu hỏi & Phân tích Q3–Q4
+│   └── 03_ml_q5_q6.ipynb                  # Phase 3–4: Track C — Pipeline & Mô hình ML Q5–Q6
 ├── src/
 │   ├── __init__.py
+│   ├── download_data.py                   # ensure_raw_data(): tải Kaggle + kiểm SHA-256 (kèm hướng dẫn thủ công)
 │   ├── features.py                        # Đặc trưng kỹ thuật/văn bản dùng chung & chặn rò rỉ dữ liệu ML
 │   ├── ml_pipeline.py                     # Chia tập train/test, targets, baseline Q5 & ColumnTransformer
 │   └── preprocessing.py                   # clean_baseline_data(), load_cleaned(), save_cleaned()
 ├── tests/
+│   ├── test_data_pipeline.py              # Unit tests kiểm tra preprocessing & download fallback
 │   ├── test_features.py                   # Unit tests kiểm tra feature engineering & guard chống leakage
 │   └── test_ml_pipeline.py                # Unit tests kiểm tra split, ngưỡng Q6 & tương thích pipeline
 ├── LLM_USAGE.md                           # Nhật ký sử dụng công cụ LLM theo quy định học phần
 ├── environment.yml                        # Cấu hình môi trường Conda chuẩn của đồ án
-├── pyproject.toml                         # Cấu hình ruff, pytest, requirements-audit
 ├── requirements.txt                       # Runtime dependencies (strict == pins)
-├── requirements-dev.txt                   # Công cụ phát triển & CI (ruff, nbdime, nbmake, pytest)
 ├── README.md
 └── slides.pdf
 ```
@@ -142,49 +132,30 @@ CSC17104-YouTube-Trend-Analysis/
 
 ## 6. Cài đặt và chạy notebook
 
-Clone repository rồi chạy từ thư mục gốc.
+Clone repository rồi tạo môi trường từ thư mục gốc:
 
 ```bash
 git clone https://github.com/htrung1105/CSC17104-YouTube-Trend-Analysis.git
 cd CSC17104-YouTube-Trend-Analysis
 conda env create -f environment.yml
 conda activate youtube-trend-env
-python scripts/download_data.py
 jupyter lab
 ```
 
-Nếu dùng venv, tạo môi trường với Python 3.12 và cài bằng `pip install -r requirements.txt`. Xem [hướng dẫn tải thủ công](data/raw/README.md) nếu Kaggle yêu cầu đăng nhập hoặc mạng chặn lượt tải.
+Nếu dùng venv, tạo môi trường với Python 3.12 và cài bằng `pip install -r requirements.txt`.
 
-Trong JupyterLab, chọn kernel của môi trường vừa tạo, sau đó chạy tất cả cell theo thứ tự sau.
+Trong JupyterLab, chọn kernel `youtube-trend-env`, sau đó chạy tất cả cell theo thứ tự sau:
 
-1. `00_smoke_test.ipynb` kiểm tra môi trường và CSV gốc.
-2. `01_collection_exploration.ipynb` khám phá dữ liệu và tạo `data/processed/youtube_data_cleaned.csv`.
-3. `02a_analysis_q1_q2.ipynb` và `02b_analysis_q3_q4.ipynb` đọc CSV sạch để phân tích.
-4. `03_ml_question.ipynb` đọc CSV sạch và `data/splits/ml_split.csv`. Manifest được track và giữ cố định theo `video_id`.
+1. `notebooks/01_collection_exploration.ipynb`: tự động gọi `src.download_data.ensure_raw_data()` để tải và xác minh SHA-256 của `data/raw/youtube_data.csv` (hoặc hiển thị hướng dẫn tải thủ công từ [Kaggle](https://www.kaggle.com/datasets/cyberevil545/youtube-videos-data-for-ml-and-trend-analysis) nếu tải lỗi), khám phá dữ liệu và xuất `data/processed/youtube_data_cleaned.csv`. *(Cũng có thể chạy trước qua terminal bằng `python -m src.download_data`.)*
+2. `notebooks/02a_analysis_q1_q2.ipynb` và `notebooks/02b_analysis_q3_q4.ipynb`: đọc CSV sạch qua `src.preprocessing.load_cleaned()` để phân tích Q1–Q4.
+3. `notebooks/03_ml_q5_q6.ipynb`: đọc CSV sạch và `data/splits/ml_split.csv` (cố định theo `video_id`) để chạy pipeline học máy cho Q5–Q6.
 
-Để chạy kiểm tra giống CI, cài `requirements-dev.txt`. Chạy notebook 01 trước các notebook phụ thuộc.
+Để chạy bộ unit test kiểm tra logic tiền xử lý, tải dữ liệu và chống rò rỉ ML:
 
 ```bash
-python scripts/audit_requirements.py
-python scripts/check_notebook_conflicts.py
-ruff check src notebooks tests
-pytest --nbmake --nbmake-timeout=900 notebooks/01_collection_exploration.ipynb
 python -m unittest discover -s tests -v
-pytest --nbmake --nbmake-timeout=900 notebooks/00_smoke_test.ipynb notebooks/02a_analysis_q1_q2.ipynb notebooks/02b_analysis_q3_q4.ipynb notebooks/03_ml_question.ipynb
 ```
 
-Thành viên dùng Bash có thể chạy `bash scripts/setup_dev.sh` để cài công cụ phát triển và nbdime.
-
----
-
-Xem [slide thuyết trình](slides.pdf) và [lịch 15 phút, câu hỏi ôn 10 phút](docs/defense_qa.md).
-
-## 7. Tích hợp liên tục (Continuous Integration)
-
-Workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) chạy tự động trên mọi Pull Request và Push vào `main` / `develop` (cũng như `workflow_dispatch`):
-CI kiểm tra gói đã cài, dấu xung đột, Ruff và requirements. Sau đó CI tải CSV gốc, chạy notebook 01, chạy unit test và thực thi bốn notebook còn lại.
-
-**Lưu ý cho thành viên nhóm:**
-- Notebook được phép commit kèm output. Nạp dữ liệu sạch bằng `from src.preprocessing import load_cleaned; df = load_cleaned()` (không dùng `pd.read_csv` trực tiếp: pandas đọc `""` và `"None"` thành `NaN` và làm mất dtype `category`).
-- Mọi thư viện bên thứ ba mới sử dụng trong `src/` hoặc `notebooks/` đều phải được pin chính xác (`==`) trong `requirements.txt`.
-- Nếu xảy ra xung đột merge ở file `.ipynb`, xử lý bằng `nbdime mergetool` (không sửa tay file JSON).
+**Lưu ý khi làm việc với dữ liệu & notebook:**
+- Nạp dữ liệu sạch bằng `from src.preprocessing import load_cleaned; df = load_cleaned()` (không dùng `pd.read_csv` trực tiếp vì pandas đọc `""` và `"None"` thành `NaN` và làm mất dtype `category`).
+- Mọi thư viện bên thứ ba mới sử dụng trong `src/` hoặc `notebooks/` cần được ghi phiên bản (`==`) trong `requirements.txt` và `environment.yml`.

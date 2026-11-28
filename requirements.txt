@@ -1,5 +1,4 @@
-# Runtime dependencies. Every entry MUST be pinned with "==" (enforced by
-# scripts/audit_requirements.py). Tooling lives in requirements-dev.txt.
+# Runtime dependencies (pinned with ==).
 pandas==3.0.6
 numpy==2.5.3
 matplotlib==3.11.2
