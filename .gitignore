@@ -218,3 +218,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# AI Agents local state & context
+.agents/
+AGENTS.md
+
+# Local research draft notes
+docs/research_plan_track_a.md
+
+# Local source and generated datasets
+/data/raw/youtube_data.csv
+/data/processed/youtube_data_cleaned.csv
