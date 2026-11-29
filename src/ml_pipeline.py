@@ -72,28 +72,18 @@ def split_train_test(
     return pd.Index(train_idx), pd.Index(test_idx)
 
 
-def _manifest_indices(
-    frame: pd.DataFrame, manifest: pd.DataFrame, test_size: float
-) -> tuple[pd.Index, pd.Index]:
-    """Resolve each frozen video ID to its index in the current frame."""
-    if not frame.index.is_unique:
-        raise ValueError("The dataset index must be unique.")
-    for source in (frame, manifest):
-        if "video_id" not in source or source["video_id"].isna().any():
-            raise ValueError("The dataset and manifest must contain non-null video_id values.")
-        if not source["video_id"].is_unique or source["video_id"].eq("").any():
-            raise ValueError("The dataset and manifest require unique, non-empty video_id values.")
-    if set(frame["video_id"]) != set(manifest["video_id"]):
-        raise ValueError("The dataset and manifest must contain exactly the same video_id values.")
-    if "split" not in manifest or set(manifest["split"]) != {"train", "test"}:
-        raise ValueError("The split manifest must assign each video to train or test.")
-
-    index_by_id = pd.Series(frame.index, index=frame["video_id"])
-    train_ids = manifest.loc[manifest["split"].eq("train"), "video_id"]
-    test_ids = manifest.loc[manifest["split"].eq("test"), "video_id"]
-    if len(test_ids) != np.ceil(len(frame) * test_size):
-        raise ValueError("The frozen Test size does not match the requested test_size.")
-    return pd.Index(index_by_id.loc[train_ids]), pd.Index(index_by_id.loc[test_ids])
+def q6_targets(
+    fit_views: np.ndarray,
+    evaluation_views: np.ndarray,
+    top_quantile: float = 0.75,
+) -> tuple[np.ndarray, np.ndarray, float]:
+    """Apply one cutoff estimated only from the views in the fit partition."""
+    cutoff = float(np.quantile(fit_views, top_quantile))
+    return (
+        (fit_views >= cutoff).astype("int8"),
+        (evaluation_views >= cutoff).astype("int8"),
+        cutoff,
+    )
 
 
 def prepare_ml_dataset(
@@ -102,9 +92,8 @@ def prepare_ml_dataset(
     test_size: float = 0.2,
     random_state: int = 42,
     top_quantile: float = 0.75,
-    manifest: pd.DataFrame | None = None,
 ) -> MLDatasetSplit:
-    """Build Q5/Q6 targets on shared train/test sets, optionally frozen by video ID."""
+    """Build Q5/Q6 targets on a shared split stratified by category."""
     if "views" not in frame.columns:
         raise ValueError("Column 'views' is required to construct Q5/Q6 targets.")
     if not (frame["views"] > 0).all():
@@ -112,15 +101,12 @@ def prepare_ml_dataset(
     if not 0.0 < top_quantile < 1.0:
         raise ValueError("top_quantile must lie strictly between 0 and 1.")
 
-    if manifest is None:
-        train_idx, test_idx = split_train_test(
-            frame,
-            test_size=test_size,
-            random_state=random_state,
-            stratify_col="category",
-        )
-    else:
-        train_idx, test_idx = _manifest_indices(frame, manifest, test_size)
+    train_idx, test_idx = split_train_test(
+        frame,
+        test_size=test_size,
+        random_state=random_state,
+        stratify_col="category",
+    )
 
     X_train_raw = frame.loc[train_idx, list(PREPUBLISH_RAW_COLS)].copy()
     X_test_raw = frame.loc[test_idx, list(PREPUBLISH_RAW_COLS)].copy()
@@ -131,18 +117,9 @@ def prepare_ml_dataset(
     y_train_reg = pd.Series(np.log10(train_views), index=train_idx, name="log10_views")
     y_test_reg = pd.Series(np.log10(test_views), index=test_idx, name="log10_views")
 
-    # Compute the top-quartile cutoff strictly on train views to avoid test-set leakage.
-    q75_threshold = float(np.quantile(train_views, top_quantile))
-    y_train_cls = pd.Series(
-        (train_views >= q75_threshold).astype("int8"),
-        index=train_idx,
-        name="is_top25_views",
-    )
-    y_test_cls = pd.Series(
-        (test_views >= q75_threshold).astype("int8"),
-        index=test_idx,
-        name="is_top25_views",
-    )
+    train_labels, test_labels, q75_threshold = q6_targets(train_views, test_views, top_quantile)
+    y_train_cls = pd.Series(train_labels, index=train_idx, name="is_top25_views")
+    y_test_cls = pd.Series(test_labels, index=test_idx, name="is_top25_views")
 
     return MLDatasetSplit(
         X_train_raw=X_train_raw,
@@ -183,9 +160,7 @@ class CategoryMedianRegressor(RegressorMixin, BaseEstimator):
         grouped = pd.Series(y_arr).groupby(cat_keys).median()
 
         self.global_median_: float = float(np.median(y_arr))
-        self.category_medians_: dict[str, float] = {
-            str(k): float(v) for k, v in grouped.items()
-        }
+        self.category_medians_: dict[str, float] = {str(k): float(v) for k, v in grouped.items()}
         self.feature_names_in_ = np.asarray(list(X.columns), dtype=object)
         self.n_features_in_ = X.shape[1]
         return self
