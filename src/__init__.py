@@ -42,6 +42,7 @@ from src.preprocessing import (
     get_project_root,
     load_cleaned,
     save_cleaned,
+    verify_cleaned_data,
 )
 
 __all__ = [
@@ -82,4 +83,5 @@ __all__ = [
     "save_cleaned",
     "split_train_test",
     "validate_prepublish_frame",
+    "verify_cleaned_data",
 ]

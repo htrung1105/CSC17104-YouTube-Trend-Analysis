@@ -146,3 +146,55 @@ def clean_baseline_data(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
         )
 
     return cleaned
+
+
+def verify_cleaned_data(
+    cleaned_df: pd.DataFrame,
+    reloaded_df: pd.DataFrame,
+    *,
+    expected_rows: int | None = None,
+    expected_blank_titles: int | None = None,
+    expected_blank_descriptions: int | None = None,
+    expected_none_hashtags: int | None = None,
+) -> None:
+    """Verify integrity and CSV round-trip consistency of the cleaned dataset."""
+    assert len(cleaned_df) == len(reloaded_df), "Số dòng không khớp!"
+    if expected_rows is not None:
+        assert len(reloaded_df) == expected_rows, "Số dòng không khớp!"
+
+    assert cleaned_df.isna().sum().sum() == 0 and reloaded_df.isna().sum().sum() == 0, (
+        "Còn giá trị NaN!"
+    )
+    assert str(reloaded_df["category"].dtype) == "category", "category chưa được ép kiểu category!"
+    assert str(reloaded_df["codec"].dtype) == "category", "codec chưa được ép kiểu category!"
+    for typo_cat in CATEGORY_TYPO_MAP:
+        assert typo_cat not in reloaded_df["category"].cat.categories, "Còn lỗi chính tả category!"
+
+    assert (reloaded_df["views"] > 0).all() and (reloaded_df["bitrate"] > 0).all(), (
+        "Còn giá trị <= 0 bất hợp lệ!"
+    )
+
+    blank_titles = int((reloaded_df["title"] == "").sum())
+    assert blank_titles == int((cleaned_df["title"] == "").sum()), "Chuẩn hóa title trắng sai!"
+    if expected_blank_titles is not None:
+        assert blank_titles == expected_blank_titles, "Chuẩn hóa title trắng sai!"
+
+    blank_descriptions = int((reloaded_df["description"] == "").sum())
+    assert blank_descriptions == int((cleaned_df["description"] == "").sum()), (
+        "Chuẩn hóa description sai!"
+    )
+    if expected_blank_descriptions is not None:
+        assert blank_descriptions == expected_blank_descriptions, "Chuẩn hóa description sai!"
+
+    none_hashtags = int((reloaded_df["hashtags"] == "None").sum())
+    assert none_hashtags == int((cleaned_df["hashtags"] == "None").sum()), (
+        "Chuẩn hóa hashtags sai!"
+    )
+    if expected_none_hashtags is not None:
+        assert none_hashtags == expected_none_hashtags, "Chuẩn hóa hashtags sai!"
+
+    for col in ("title", "description", "hashtags"):
+        assert (reloaded_df[col] == reloaded_df[col].map(html.unescape)).all(), (
+            f"Còn ký tự HTML ở cột {col}!"
+        )
+
