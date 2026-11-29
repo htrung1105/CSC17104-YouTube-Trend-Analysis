@@ -77,7 +77,7 @@ def ensure_raw_data(
                 )
                 print(msg)
                 raise RuntimeError(msg)
-        print(f"Đã xác minh dữ liệu gốc: {target_path} (SHA-256 hợp lệ).")
+        print(f"Đã xác minh dữ liệu gốc: {target_path.name} (SHA-256 hợp lệ).")
         return target_path
 
     print(f"Chưa thấy {target_path}. Đang tải bộ dữ liệu từ Kaggle...")
