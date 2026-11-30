@@ -94,13 +94,13 @@ def clean_baseline_data(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
 
     if verbose:
         print(
-            "[Step a] HTML decode & text normalization: "
-            f"decoded (title={title_changed}, description={desc_changed}, "
-            f"hashtags={tags_changed}); "
-            f"normalized blank title={int(title_blank_mask.sum()):,} -> '', "
-            f"blank description={int(desc_blank_mask.sum()):,} -> '', "
-            f"blank hashtags={int(tags_blank_mask.sum()):,} -> 'None' | "
-            f"rows remaining: {len(cleaned):,}"
+            "[Step a] HTML decode & text normalization\n"
+            f"         - Decoded HTML entities: title={title_changed:,}, "
+            f"description={desc_changed:,}, hashtags={tags_changed:,}\n"
+            f"         - Normalized blank title: {int(title_blank_mask.sum()):,} -> ''\n"
+            f"         - Normalized blank description: {int(desc_blank_mask.sum()):,} -> ''\n"
+            f"         - Normalized blank hashtags: {int(tags_blank_mask.sum()):,} -> 'None'\n"
+            f"         - Rows remaining: {len(cleaned):,}"
         )
 
     # b) Fix known category label truncation typo
@@ -109,8 +109,8 @@ def clean_baseline_data(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
     cleaned["category"] = cleaned["category"].replace(CATEGORY_TYPO_MAP)
     if verbose:
         print(
-            f"[Step b] Category typo fix ('Nonprofits & Activis' -> 'Nonprofits & Activism'): "
-            f"{typo_count:,} rows updated | rows remaining: {len(cleaned):,}"
+            "[Step b] Category typo fix ('Nonprofits & Activis' -> 'Nonprofits & Activism')\n"
+            f"         - Updated {typo_count:,} rows | remaining: {len(cleaned):,}"
         )
 
     # c) Filter invalid non-positive views (division-by-zero / log-scale issues)
@@ -119,8 +119,8 @@ def clean_baseline_data(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
     views_removed = before_views - len(cleaned)
     if verbose:
         print(
-            f"[Step c] Filter invalid views <= 0: "
-            f"{views_removed:,} rows removed ({before_views:,} -> {len(cleaned):,})"
+            "[Step c] Filter invalid views <= 0\n"
+            f"         - Removed {views_removed:,} rows | remaining: {len(cleaned):,}"
         )
 
     # d) Filter invalid non-positive overall bitrate
@@ -129,8 +129,8 @@ def clean_baseline_data(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
     bitrate_removed = before_bitrate - len(cleaned)
     if verbose:
         print(
-            f"[Step d] Filter invalid bitrate <= 0: "
-            f"{bitrate_removed:,} rows removed ({before_bitrate:,} -> {len(cleaned):,})"
+            "[Step d] Filter invalid bitrate <= 0\n"
+            f"         - Removed {bitrate_removed:,} rows | remaining: {len(cleaned):,}"
         )
 
     # e) Cast discrete categorical attributes to pandas category dtype
@@ -140,8 +140,8 @@ def clean_baseline_data(df: pd.DataFrame, verbose: bool = True) -> pd.DataFrame:
     if verbose:
         total_removed = initial_rows - len(cleaned)
         print(
-            f"[Step e] Cast 'category' & 'codec' to category dtype | "
-            f"final shape: {len(cleaned):,} rows x {cleaned.shape[1]} cols "
+            "[Step e] Cast 'category' & 'codec' to category dtype\n"
+            f"         - Final shape: {len(cleaned):,} rows x {cleaned.shape[1]} cols "
             f"(total removed: {total_removed:,})"
         )
 
