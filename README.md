@@ -119,7 +119,8 @@ CSC17104-YouTube-Trend-Analysis/
 │   ├── download_data.py                   # tải Kaggle + kiểm SHA-256
 │   ├── features.py                        # Features Engineering
 │   ├── ml_pipeline.py                     # Chia tập train/test, baseline Q5
-│   └── preprocessing.py                   # làm sạch, tải, lưu data
+│   ├── preprocessing.py                   # làm sạch, tải, lưu data
+│   └── visualize.py                       # hàm vẽ biểu đồ dùng chung
 ├── LLM_USAGE.md                           # Nhật ký sử dụng công cụ LLM
 ├── Team_Plan_and_Work_Distribution.pdf    # Kế hoạch & phân công công việc nhóm
 ├── environment.yml                        # Cấu hình môi trường Conda
